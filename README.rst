@@ -97,7 +97,11 @@ package details.
 Debian based distributions
 --------------------------
 
-🚧 A DEB package will be available from the distribution.
+On Debian ```unstable`` or ``testing``, one can ``apt install argos``.
+
+Packages are available from `snapshot.debian.org
+<https://snapshot.debian.org/package/argos/>`_; Since they are source
+packages they are expected to work on other distributions.
 
 Arch Linux based distributions
 ------------------------------
