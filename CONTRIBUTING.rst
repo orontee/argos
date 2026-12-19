@@ -75,8 +75,8 @@ Build and install for current user with:
                      --force-clean \
                      builddir io.github.orontee.Argos.json
 
-You may have to install the expected runtime, but Flatpak will warn
-you about that.
+You may have to install the expected sdk and runtime, but Flatpak will
+warn you about that.
 
 Then to start the application use your desktop environment launcher,
 or from a shell run:
@@ -106,20 +106,23 @@ Dependencies
 
 
 Python runtime dependencies can be added using ``poetry add``. Once
-the code is ready, one must update the file used respectively
-Flatpak packaging.
+the code is ready, one must update the file used for Flatpak
+packaging.
 
 Flatpak builder install runtime dependencies described in the file
 `pypi-dependencies.yaml </pypi-dependencies.yaml>`_.
 
-It can be updated from poetry lock file in two steps using
-`flatpak-builder-tools
+It can be updated from `pyproject.toml </pyproject.toml>`_ file in two
+steps using `flatpak-builder-tools
 <https://github.com/flatpak/flatpak-builder-tools>`_:
 
 .. code-block:: bash
 
-   $ poetry run pip freeze > requirements.txt
-   $ flatpak-pip-generator --runtime=org.gnome.Sdk//49 \
+   $ poetry export --format=requirements.txt \
+                   --without-hashes \
+                   --only=main > requirements.txt
+   $ gawk -i inplace '!/^(pygobject|pycairo)/' requirements.txt
+   $ flatpak-pip-generator --runtime=org.gnome.Sdk//51 \
                            --requirements-file=requirements.txt \
                            --yaml --output=pypi-dependencies
 
@@ -129,7 +132,7 @@ build packages.
 
 Build dependencies are listed in the `Containerfile </Containerfile>`_.
 
-Dependencies are locked from Poetry point of view. In order to list
+Dependencies may be locked from Poetry point of view. In order to list
 possible dependencies updates run ``poetry show --latest
 --top-level``.
 

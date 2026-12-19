@@ -17,6 +17,10 @@ Added
 Changed
 -------
 
+- Update of Flatpak dependencies and runtime `#221
+  <https://github.com/orontee/argos/issues/221>`_
+
+
 Removed
 -------
 
