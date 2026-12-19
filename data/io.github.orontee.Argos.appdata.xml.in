@@ -36,6 +36,13 @@
   </screenshots>
 
   <releases>
+    <release version="1.19.6" date="2026-12-19">
+      <description>
+        <p>
+          Update of Flatpak dependencies and runtime
+        </p>
+      </description>
+    </release>
     <release version="1.19.5" date="2026-10-03">
       <description>
         <p>
