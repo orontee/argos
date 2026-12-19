@@ -36,6 +36,13 @@
   </screenshots>
 
   <releases>
+    <release version="1.19.7" date="2026-12-19">
+      <description>
+        <p>
+          Add throttling to MusicBrainz requests to avoid exceeding quotas
+        </p>
+      </description>
+    </release>
     <release version="1.19.6" date="2026-12-19">
       <description>
         <p>
