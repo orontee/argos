@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "argos"
-version = "1.19.5"
+version = "1.20.0a0"
 description = "Gtk front-end to control a Mopidy server through a tiny touch screen"
 authors = ["Matthias Meulien <orontee@gmail.com>"]
 license = "GPL-3.0-or-later"
@@ -18,21 +18,22 @@ expandvars = ">=0.12.0"
 PyGObject = "3.50.0"
 aiohttp = ">=3.7.4"
 aiohttp-client-cache = ">=0.8.0"
+aiosqlite = "^0.22.1"
 pycairo = ">=1.16.0"
 pyxdg = ">=0.27"
-zeroconf = "0.147.0"
-pylsp-mypy = "^0.7.1"
-python-lsp-black = "^2.0.0"
+zeroconf = "^0.147.0"
 colorlog = "^6.10.1"
 
 [tool.poetry.group.dev.dependencies]
 black = "^26.3.0"
 coverage = "^7.2.3"
-mypy = "^1.20.0"
-pre-commit = "4.5.1"
+mypy = "^2.5.0"
+pre-commit = "^4.5.1"
+pylsp-mypy = "^0.7.1"
+python-lsp-black = "^2.0.0"
 python-lsp-server = "^1.14.0"
-requirements-parser = "0.13.0"
-semver = "3.0.4"
+requirements-parser = "^0.13.0"
+semver = "^3.2.2"
 meson = "^1.11.1"
 
 [tool.mypy]

@@ -2,6 +2,37 @@
  Contributing to Argos
 =======================
 
+Policy on AI generated contributions
+------------------------------------
+
+Argos is a hobby project, started for technical interest and
+eventually became daily used… at least by its author and its
+children. Human contributions are highly welcome.
+
+On the other hand, I do not accept contributions (code, documentation,
+tests, translations) that were generated in whole or in part by AI
+tools or LLMs. This is for two reasons:
+
+- I am not willing to review machine-generated code; It's currently
+  part of my professional daily life and it's enough for me.
+
+- The copyright status of AI-generated output is unclear, and I want
+  to keep the licensing of this project unambiguous.
+
+Using AI tools for spell checking, translating your own text or to
+help understand and debug the code is fine. If in doubt, ask
+first. When opening a pull request you certify you wrote it; If it
+appears to be AI-generated, it may be closed without review.
+
+This policy is not a permanent position: I may revisit it if the legal
+situation becomes clearer or professional life changes. For now,
+please, fork if you don't agree with this policy and vibe your own
+path.
+
+Build and run from sources
+--------------------------
+
+
 One can install dependencies and configure pre-commit hooks in a
 dedicated virtual Python environment using ``poetry``:
 
@@ -13,9 +44,6 @@ dedicated virtual Python environment using ``poetry``:
 
 Pre-commit hooks run ``mypy`` check and make sure code is properly
 formatted (using ``black`` and ``isort``).
-
-Build and run from sources
-==========================
 
 The `Meson Build System <https://mesonbuild.com>`_ is configured to
 build, install, manage translations, and run tests.
@@ -30,8 +58,8 @@ Then run the application with:
 
 .. code-block:: bash
 
-   $ poetry run meson compile -c builddir
-   $ poetry run meson install -c builddir
+   $ poetry run meson compile -C builddir
+   $ poetry run meson install -C builddir
    $ PYTHONPATH="${PWD}/install/share/argos:${PYTHONPATH}" \
         poetry run install/bin/argos
 
@@ -47,8 +75,8 @@ Build and install for current user with:
                      --force-clean \
                      builddir io.github.orontee.Argos.json
 
-You may have to install the expected runtime, but Flatpak will warn
-you about that.
+You may have to install the expected sdk and runtime, but Flatpak will
+warn you about that.
 
 Then to start the application use your desktop environment launcher,
 or from a shell run:
@@ -74,23 +102,27 @@ It's also worth reading `GTK documentation on interactive debugging
 <https://docs.gtk.org/gtk3/running.html#interactive-debugging>`_.
 
 Dependencies
-============
+------------
+
 
 Python runtime dependencies can be added using ``poetry add``. Once
-the code is ready, one must update the file used respectively
-Flatpak packaging.
+the code is ready, one must update the file used for Flatpak
+packaging.
 
 Flatpak builder install runtime dependencies described in the file
 `pypi-dependencies.yaml </pypi-dependencies.yaml>`_.
 
-It can be updated from poetry lock file in two steps using
-`flatpak-builder-tools
+It can be updated from `pyproject.toml </pyproject.toml>`_ file in two
+steps using `flatpak-builder-tools
 <https://github.com/flatpak/flatpak-builder-tools>`_:
 
 .. code-block:: bash
 
-   $ poetry run pip freeze > requirements.txt
-   $ flatpak-pip-generator --runtime=org.gnome.Sdk//49 \
+   $ poetry export --format=requirements.txt \
+                   --without-hashes \
+                   --only=main > requirements.txt
+   $ gawk -i inplace '!/^(pygobject|pycairo)/' requirements.txt
+   $ flatpak-pip-generator --runtime=org.gnome.Sdk//51 \
                            --requirements-file=requirements.txt \
                            --yaml --output=pypi-dependencies
 
@@ -100,12 +132,12 @@ build packages.
 
 Build dependencies are listed in the `Containerfile </Containerfile>`_.
 
-Dependencies are locked from Poetry point of view. In order to list
+Dependencies may be locked from Poetry point of view. In order to list
 possible dependencies updates run ``poetry show --latest
 --top-level``.
 
 Tests
-=====
+-----
 
 Run checks for metadata validity and unit tests through:
 
@@ -150,7 +182,7 @@ Checks for metadata validity are also provided through:
    $ poetry run meson test --verbose -C builddir
 
 Release
-=======
+-------
 
 First, prepare the release with:
 
@@ -170,7 +202,7 @@ create a pre-release with:
    $ git push origin; git push --tags origin
    $ rm -rf builddir
    $ meson setup builddir
-   $ meson -C builddir create-github-pre-release
+   $ meson compile -C builddir create-github-pre-release
 
 
 Make a pull request to the technical repository
@@ -189,7 +221,7 @@ release:
    $ poetry run ./scripts/prepare-next-release
 
 Architecture
-============
+------------
 
 Part of the architecture is documented using `Structurizr DSL
 <https://github.com/structurizr/dsl/>`_ and adopt `C4 model
@@ -199,6 +231,7 @@ More details here: `Architecture </docs/architecture.rst>`_.
 
 Updating architecture diagrams
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 
 To validate, export, etc. files using `Structurizr DSL
 <https://github.com/structurizr/dsl/>`_, one must uses the
@@ -219,7 +252,7 @@ to export to SVG format (with Graphviz installed):
      done
 
 Screenshots
-===========
+-----------
 
 Since Argos is distributed through Debian, its content must respect
 the `Debian Social Contract
