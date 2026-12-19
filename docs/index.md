@@ -1,4 +1,4 @@
-Argos aims to is a [Mopidy](https://mopidy.com/) music client
+Argos is a [Mopidy](https://mopidy.com/) music client
 compatible with both desktop computers running the
 [Gnome](https://gnome.org) environment and single-board devices with a
 small touchscreen.

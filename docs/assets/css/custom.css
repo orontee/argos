@@ -6,9 +6,9 @@ body {
 }
 
 .page-header {
-    background-color: #1a5fb4;
-    background-image: linear-gradient(120deg, #1a5fb4, #62a0ea);
-    border-bottom: 1px solid #1a5fb4;
+    background-color: #2d2d2d;
+    background-image: linear-gradient(120deg, #2d2d2d, #353535);
+    border-bottom: 1px solid #2d2d2d;
     padding: 1rem 0;
 }
 
@@ -20,6 +20,11 @@ a {
 
 h3.main-content {
     color: #e0e0e0;
+}
+
+h3#support-or-contact {
+    color: #e0e0e0;
+    font-weight: 600;
 }
 
 a:hover {
