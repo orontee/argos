@@ -1,10 +1,13 @@
+import asyncio
 import gettext
 import logging
+import time
 import urllib.parse
 from enum import Enum
 from typing import TYPE_CHECKING
 
 import aiohttp
+from aiohttp.typedefs import StrOrURL
 from gi.repository import GLib, GObject
 
 if TYPE_CHECKING:
@@ -41,6 +44,44 @@ def _get_wikipedia_base_urls(lang_key: str) -> list[str]:
 class WikidataProperty(Enum):
     MusicBrainzArtistID = "P434"
     MusicBrainzReleaseGroupID = "P436"
+
+
+class MusicBrainzThrottle:
+    """Introduce delay between requests to Musicbrainz to avoid rate-limit.
+
+    A minimal delay of 1 second is applied between requests. But, when a cache is
+    available for HTTP requests, the delay is not applied when a response comes from the
+    cache.
+
+    While the response status is 503, the request is retried at most three times with an
+    increasing delay: 1s, 2s, 4s (Musicbrainz documentation doesn't say whether the
+    Retry-After header is used, so the delay is arbitrary).
+
+    """
+
+    min_interval = 1.0
+    max_retries = 3
+
+    def __init__(self) -> None:
+        self._lock = asyncio.Lock()
+        self._last_network_request = 0.0
+
+    async def get(self, session: aiohttp.ClientSession, url: StrOrURL, **kwargs):
+        async with self._lock:
+            for attempt in range(self.max_retries + 1):
+                remaining = self.min_interval - (
+                    time.monotonic() - self._last_network_request
+                )
+                if remaining > 0:
+                    await asyncio.sleep(remaining)
+                response = await session.get(url, **kwargs)
+                from_cache = getattr(response, "from_cache", False)
+                if not from_cache:
+                    self._last_network_request = time.monotonic()
+                if response.status != 503 or attempt == self.max_retries:
+                    return response
+                response.release()
+                await asyncio.sleep(2**attempt)
 
 
 class InformationService(GObject.Object):

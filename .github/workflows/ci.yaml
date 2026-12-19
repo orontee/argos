@@ -54,7 +54,7 @@ jobs:
       - name: Run automatic tests
         run: |
           poetry run meson setup --wipe builddir
-          poetry run meson test --verbose -C builddir
+          ARGOS_SLOW_TESTS=1 poetry run meson test --verbose -C builddir
 
       - name: Upload test log
         if: always()

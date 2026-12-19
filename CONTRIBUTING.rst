@@ -146,6 +146,8 @@ Run checks for metadata validity and unit tests through:
    $ poetry run meson setup --wipe builddir
    $ poetry run meson test --verbose -C builddir
 
+Set ``ARGOS_SLOW_TESTS=1`` to run tests that wait on real delays.
+
 Unit tests are implemented using the ``unittest`` framework from the
 standard library.
 

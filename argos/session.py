@@ -61,7 +61,11 @@ class HTTPSessionManager(GObject.Object):
     async def get_session(self) -> AsyncIterator[aiohttp.ClientSession]:
         try:
             if self._session is None or self._session.closed:
-                LOGGER.debug(f"Starting a new HTTP session using {self._session_klass}")
+                msg = (
+                    f"Starting a HTTP session using {self._session_klass} "
+                    f"and agent {self._user_agent}"
+                )
+                LOGGER.debug(msg)
                 self._session = self._session_klass(
                     raise_for_status=True,
                     headers={"User-Agent": self._user_agent},
