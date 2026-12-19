@@ -210,4 +210,4 @@ modules:
       - *id012
       - type: file
         url: https://files.pythonhosted.org/packages/a0/d3/d0317f41a01ba2382e70568a606b330e07a7440a509e202227044863b916/zeroconf-0.154.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
-        sha256: a0d3d0317f41a01ba2382e70568a606b330e07a7440a509e202227044863b916
+        sha256: 01c4f261f22897e9d26eea3da87b374b146f61c3b2d4131d0f1637654ce87eb5
